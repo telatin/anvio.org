@@ -17,7 +17,7 @@ If you need an introduction to the terminology used in 'omics research or in anv
 <a href="/network/" target="_blank"><img src="/images/anvio-network.png" width="100%" /></a>
 
 {:.notice}
-The help contents were last updated on **04 Dec 26 05:01:01** for anvi'o version **9-dev (eunice)**.
+The help contents were last updated on **05 Dec 26 12:58:38** for anvi'o version **9-dev (eunice)**.
 
 
 {% include _project-anvio-version.html %}
