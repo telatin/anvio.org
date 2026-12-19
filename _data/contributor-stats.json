@@ -154,7 +154,7 @@
         "latest_commit_date": "21 June 2025"
     },
     "semiller10": {
-        "total_commits": 2538,
+        "total_commits": 2546,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -168,11 +168,11 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 197
+            "2026": 205
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
-        "latest_commit_message": "make palindrome searches refuse BLAST word sizes outside blastn's range of 4 to 100 before searching, including a word size of 0, which became the default of 10",
-        "latest_commit_hash": "5f7200a91faecdabe967c59beb151feaa4fc8948",
+        "latest_commit_message": "join normalized sequences that differ only by the 5'-G of tRNA-His in one seed of `anvi-merge-trnaseq` \u2014 a difference that had the effect of splitting the tRNA across two seeds \u2014 and trim the G rather than removing the sequences that contain it when the feature-conflict check finds that reads lacking it prevail",
+        "latest_commit_hash": "ee492e49830f18bf6193082690ad7c8a02e58989",
         "latest_commit_date": "18 December 2026"
     },
     "ahenoch": {
