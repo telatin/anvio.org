@@ -154,7 +154,7 @@
         "latest_commit_date": "21 June 2025"
     },
     "semiller10": {
-        "total_commits": 2570,
+        "total_commits": 2574,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -168,12 +168,12 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 229
+            "2026": 233
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
-        "latest_commit_message": "remove unused variables from `anvi-tabulate-trnaseq` and `anvi-plot-trnaseq`",
-        "latest_commit_hash": "d3807d4ab36527a86af509c94cb7d36433650aec",
-        "latest_commit_date": "21 December 2026"
+        "latest_commit_message": "leave indels found only in specific reads out of the nonspecific table in `anvi-merge-trnaseq`",
+        "latest_commit_hash": "50cd61705cce405bf9a409d5cff50a888e5c9cfd",
+        "latest_commit_date": "22 December 2026"
     },
     "ahenoch": {
         "total_commits": 405,
