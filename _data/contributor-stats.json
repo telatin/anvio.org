@@ -1,6 +1,6 @@
 {
     "meren": {
-        "total_commits": 8322,
+        "total_commits": 8323,
         "commits_per_year": {
             "2014": 309,
             "2015": 1064,
@@ -14,7 +14,7 @@
             "2023": 227,
             "2024": 238,
             "2025": 526,
-            "2026": 600
+            "2026": 601
         },
         "top_file": "anvio/dbops.py",
         "latest_commit_message": "updates",
@@ -154,7 +154,7 @@
         "latest_commit_date": "21 June 2025"
     },
     "semiller10": {
-        "total_commits": 2598,
+        "total_commits": 2613,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -168,12 +168,12 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 257
+            "2026": 272
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
-        "latest_commit_message": "in `anvi-trnaseq`, form modified sequences from abundant normalized sequences before rare ones of the same length",
-        "latest_commit_hash": "2fa03f97422ae6416197730de95af8f71a73a176",
-        "latest_commit_date": "23 December 2026"
+        "latest_commit_message": "in `anvi-merge-trnaseq`, set the GC content of every seed from its final sequence",
+        "latest_commit_hash": "c6a3c34d5b0444cd050d774a0d3f08da6ebcf231",
+        "latest_commit_date": "24 December 2026"
     },
     "ahenoch": {
         "total_commits": 405,

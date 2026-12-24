@@ -87,6 +87,8 @@ A normalized sequence that fits more than one modified sequence is kept in only 
 * greater length, not counting the 5'-G of tRNA-His, and
 * more reads that are found in no other normalized sequence.
 
+Modified nucleotides can also cause insertions and deletions. A normalized sequence that matches a member of a modified sequence, except for insertions or deletions, is added to that modified sequence afterward. If it fits more than one modified sequence, it is added to the modified sequence with the most reads, and modified sequences with a complete tRNA feature profile come before those without. If substitutions alone explain the differences from the member equally well, they are recorded instead of insertions and deletions, even at positions with only 2 different nucleotides. By default, <span class="artifact-p">[anvi-merge-trnaseq](/help/main/programs/anvi-merge-trnaseq)</span> only reports positions with a third nucleotide.
+
 ## Parameterize tRNA feature profiling
 
 Feature profiling parameters can be modified by the user by in an optional `.ini` file. For example, the user may want a more permissive definition of a tRNA (more false positive identifications of sequences as tRNA, fewer false negative failures to identify sequences as tRNA), increasing the number of unpaired nucleotides allowed in the T stem or increasing the number of unconserved canonical nucleotides allowed in the anticodon loop. Numerous structural parameters like these can be altered.
@@ -120,7 +122,7 @@ The code that generates this web page ensures that this information is the lates
 ### Command line usage
 
 {% raw %}
-<div class="program-parameters-usage">anvi-trnaseq [-h] [-f FASTA] [-S NAME] [-o DIR_PATH] [--treatment TREATMENT] [-W] [--description TEXT_FILE] [--write-checkpoints] [--load-checkpoint {profile,normalize,map_fragments,substitutions,indels}] [--feature-param-file FILE] [--threeprime-termini THREEPRIME_TERMINI] [--min-length-long-fiveprime INT] [--min-trna-fragment-size INT] [--agglomeration-max-mismatch-freq FLOAT] [--skip-INDEL-profiling] [--max-indel-freq FLOAT] [--left-indel-buffer INT] [--right-indel-buffer INT] [-T NUM_THREADS] [--skip-fasta-check] [--profiling-chunk-size INT] [--alignment-target-chunk-size INT] [--default-feature-param-file OUTPUT_FILENAME] [--print-default-feature-params]</div>
+<div class="program-parameters-usage">anvi-trnaseq [-h] [-f FASTA] [-S NAME] [-o DIR_PATH] [--treatment TREATMENT] [-W] [--description TEXT_FILE] [--write-checkpoints] [--load-checkpoint {profile,normalize,map_fragments,substitutions,indels}] [--feature-param-file FILE] [--threeprime-termini THREEPRIME_TERMINI] [--min-length-long-fiveprime INT] [--min-trna-fragment-size INT] [--agglomeration-max-mismatch-freq FLOAT] [--skip-INDEL-profiling] [--max-indel-freq FLOAT] [--left-indel-buffer INT] [--right-indel-buffer INT] [-T NUM_THREADS] [--skip-fasta-check] [--profiling-chunk-size INT] [--default-feature-param-file OUTPUT_FILENAME] [--print-default-feature-params]</div>
 {% endraw %}
 
 ### Parameters and their descriptions
@@ -185,8 +187,6 @@ The code that generates this web page ensures that this information is the lates
 <dd class="parameter-details"><span class="parameter-help">Don&#x27;t check the input FASTA file for such things as proper defline formatting to speed things up.</span></dd>
 <dt class="parameter" id="parameter-profiling_chunk_size"><code class="parameter-flags">--profiling-chunk-size</code> <code class="parameter-metavar">INT</code></dt>
 <dd class="parameter-details"><span class="parameter-help">Anvi&#x27;o manages memory consumption during tRNA feature profiling by chunking the unique input sequences. This parameter sets the maximum number of sequences in each chunk. Adjustment of this parameter has little effect on speed.</span> <span class="parameter-default"><span class="parameter-label">Default:</span> <code class="parameter-default-value">100000</code></span></dd>
-<dt class="parameter" id="parameter-alignment_target_chunk_size"><code class="parameter-flags">--alignment-target-chunk-size</code> <code class="parameter-metavar">INT</code></dt>
-<dd class="parameter-details"><span class="parameter-help">Anvi&#x27;o sequence alignment manages memory consumption by chunking the list of alignment targets, so that queries are aligned to the first chunk of targets, then the second chunk, and so on. This parameter sets the maximum number of target sequences in each chunk. Memory management becomes important when aligning short queries to a large number of targets, which involves searching queries against a massive number of k-mers (equal in length to the shortest query) that have been extracted from targets. Adjust this parameter downward if your system runs out of memory during alignment; adjust this parameter upward to speed up alignment if you find that you are not memory-limited. Ideally, we would set this parameter using a heuristic function parameterized with the numbers and lengths of query and target sequences...</span> <span class="parameter-default"><span class="parameter-label">Default:</span> <code class="parameter-default-value">25000</code></span></dd>
 </dl>
 </section>
 <section class="parameter-group parameter-group-defaults">

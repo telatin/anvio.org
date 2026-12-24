@@ -2,7 +2,7 @@
 
 > anvi'o is an open-source platform for microbial 'omics. This file contains the help pages for every anvi'o workflow, program, and artifact (the files and concepts programs use and produce). Each entry is a level-two section titled `<name> (<kind>)`.
 
-Generated 23 Dec 26 11:12:28 from anvi'o 9-dev (eunice). Online version: https://anvio.org/help/main/
+Generated 24 Dec 26 11:13:27 from anvi'o 9-dev (eunice). Online version: https://anvio.org/help/main/
 
 - Anvi'o version: eunice (v9-dev)
 - Profile DB version: 43
@@ -18355,6 +18355,8 @@ A normalized sequence that fits more than one modified sequence is kept in only 
 * a complete tRNA feature profile,
 * greater length, not counting the 5'-G of tRNA-His, and
 * more reads that are found in no other normalized sequence.
+
+Modified nucleotides can also cause insertions and deletions. A normalized sequence that matches a member of a modified sequence, except for insertions or deletions, is added to that modified sequence afterward. If it fits more than one modified sequence, it is added to the modified sequence with the most reads, and modified sequences with a complete tRNA feature profile come before those without. If substitutions alone explain the differences from the member equally well, they are recorded instead of insertions and deletions, even at positions with only 2 different nucleotides. By default, anvi-merge-trnaseq only reports positions with a third nucleotide.
 
 ### Parameterize tRNA feature profiling
 
