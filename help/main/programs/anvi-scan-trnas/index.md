@@ -66,6 +66,21 @@ anvi&#45;scan&#45;trnas &#45;c <span class="artifact&#45;n">[contigs&#45;db](/he
                 &#45;&#45;trna&#45;cutoff&#45;score 10
 </div>
 
+Hits that score below 20 are mostly pseudogenes. Anvi'o stores them like any other tRNA gene and does not mark them as pseudogenes, so only lower the cutoff if you are interested in such hits.
+
+### Choosing the tRNA model
+
+tRNAScan-SE searches for tRNA genes with a model of tRNA sequence and structure. By default, this program uses the general model, which includes cytosolic tRNAs from all three domains of life. If all of your contigs come from one domain, you can use `--trna-model` to choose the bacterial (`B`), archaeal (`A`), or eukaryotic (`E`) model instead of the general one (`G`). For example, you could scan a bacterial genome as follows:
+
+<div class="codeblock" markdown="1">
+anvi&#45;scan&#45;trnas &#45;c <span class="artifact&#45;n">[contigs&#45;db](/help/main/artifacts/contigs&#45;db)</span> \
+                &#45;&#45;trna&#45;model B
+</div>
+
+The model also affects how tRNA genes with the anticodon `CAT` are named. The general model calls all of them `Met`. The other models can tell initiator tRNAs from elongator tRNAs: the bacterial model calls initiators `fMet`, and the archaeal and eukaryotic models call them `iMet`. The bacterial and archaeal models can also recognize `Ile2`, a tRNA with this anticodon that decodes isoleucine rather than methionine. <span class="artifact-p">[anvi-compute-trnaseq-functional-affinity](/help/main/programs/anvi-compute-trnaseq-functional-affinity)</span> relies on these names to leave out initiator tRNAs and to tell `Ile2` from `Met`, so scan genomes for this program with the model of their domain.
+
+The anticodons `TCA`, `CTA`, and `TTA` pair with stop codons. Genes with these anticodons belong to tRNA-Sec, which decodes selenocysteine, or to suppressor tRNAs, which read a stop codon as an amino acid. The general model cannot tell them apart and calls all of them `Sup`. The other models call genes of tRNA-Sec `SeC`.
+
 ### Other options
 
 - It is easy to modify where the outputs will go:
@@ -74,7 +89,7 @@ anvi&#45;scan&#45;trnas &#45;c <span class="artifact&#45;n">[contigs&#45;db](/he
 
     - Use the parameter `--trna-hits-file` to provide a path for the raw tRNA scan data to go.
 
-- Like many anvi'o programs, you can use the tag `--just-do-it` to not have to look at questions or warnings
+- Like many anvi'o programs, you can use the tag `--just-do-it` to not have to look at questions or warnings. If the <span class="artifact-n">[contigs-db](/help/main/artifacts/contigs-db)</span> was scanned before, the new tRNA genes then replace the old ones. The taxonomy of the old genes is removed with them, so run <span class="artifact-p">[anvi-run-trna-taxonomy](/help/main/programs/anvi-run-trna-taxonomy)</span> again afterwards.
 
 - You can also try to multithread whenever possible by setting the `--num-threads` parameter (it is 1 by default). This can be used to speed up runtime, but please be aware of your system and its limitations before trying this.
 
@@ -99,7 +114,7 @@ The code that generates this web page ensures that this information is the lates
 ### Command line usage
 
 {% raw %}
-<div class="program-parameters-usage">anvi-scan-trnas [-h] -c CONTIGS_DB [-T NUM_THREADS] [--log-file FILE_PATH] [--trna-hits-file FILE_PATH] [--trna-cutoff-score INT] [--just-do-it]</div>
+<div class="program-parameters-usage">anvi-scan-trnas [-h] -c CONTIGS_DB [-T NUM_THREADS] [--log-file FILE_PATH] [--trna-hits-file FILE_PATH] [--trna-cutoff-score INT] [--trna-model {G,B,A,E}] [--just-do-it]</div>
 {% endraw %}
 
 ### Parameters and their descriptions
@@ -118,7 +133,9 @@ The code that generates this web page ensures that this information is the lates
 <dt class="parameter" id="parameter-trna_hits_file"><code class="parameter-flags">--trna-hits-file</code> <code class="parameter-metavar">FILE_PATH</code></dt>
 <dd class="parameter-details"><span class="parameter-help">File path to store raw hits from tRNA scan.</span></dd>
 <dt class="parameter" id="parameter-trna_cutoff_score"><code class="parameter-flags">--trna-cutoff-score</code> <code class="parameter-metavar">INT</code></dt>
-<dd class="parameter-details"><span class="parameter-help">Minimum score to assume a hit comes from a proper tRNA gene (passed to the tRNAScan-SE). The default is 20. It can get any value between 0-100.</span> <span class="parameter-default"><span class="parameter-label">Default:</span> <code class="parameter-default-value">20</code></span></dd>
+<dd class="parameter-details"><span class="parameter-help">Minimum score to assume a hit comes from a proper tRNA gene (passed to the tRNAScan-SE). The default is 20. It can get any value between 0-100. Hits that score below 20 are mostly pseudogenes.</span> <span class="parameter-default"><span class="parameter-label">Default:</span> <code class="parameter-default-value">20</code></span></dd>
+<dt class="parameter" id="parameter-trna_model"><code class="parameter-flags">--trna-model</code> <code class="parameter-metavar">TRNA_MODEL</code></dt>
+<dd class="parameter-details"><span class="parameter-help">tRNAScan-SE model to use in searching for tRNAs. The default, &#x27;G&#x27; (general), includes cytosolic tRNAs from all 3 domains. &#x27;B&#x27; is bacterial, &#x27;A&#x27; is archaeal, and &#x27;E&#x27; is eukaryotic (cytosolic).</span> <span class="parameter-choices"><span class="parameter-label">Choices:</span> <code class="parameter-choice">G</code> <code class="parameter-choice">B</code> <code class="parameter-choice">A</code> <code class="parameter-choice">E</code></span> <span class="parameter-default"><span class="parameter-label">Default:</span> <code class="parameter-default-value">G</code></span></dd>
 <dt class="parameter parameter-switch" id="parameter-just_do_it"><code class="parameter-flags">--just-do-it</code></dt>
 <dd class="parameter-details"><span class="parameter-help">Don&#x27;t bother me with questions or warnings, just do it.</span></dd>
 </dl>

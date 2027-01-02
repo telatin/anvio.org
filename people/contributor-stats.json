@@ -161,7 +161,7 @@
         "latest_commit_date": "21 June 2025"
     },
     "semiller10": {
-        "total_commits": 2631,
+        "total_commits": 2658,
         "commits_per_year": {
             "2014": 0,
             "2015": 0,
@@ -175,13 +175,13 @@
             "2023": 317,
             "2024": 531,
             "2025": 288,
-            "2026": 290,
-            "2027": 0
+            "2026": 298,
+            "2027": 19
         },
         "top_file": "anvio/biochemistry/reactionnetwork.py",
-        "latest_commit_message": "in `anvi-integrate-trnaseq`, align seeds to tRNA genes directly instead of with BLAST",
-        "latest_commit_hash": "4e06ca878a08724872f7fea53f8fcfd3a53462e1",
-        "latest_commit_date": "30 December 2026"
+        "latest_commit_message": "in the contigs workflow, make the rule `anvi_run_trna_scan` work when `anvi_run_hmms` is also on",
+        "latest_commit_hash": "ec28e1be3ea3222998659de875b9e9313ff7639e",
+        "latest_commit_date": "02 January 2027"
     },
     "ahenoch": {
         "total_commits": 405,

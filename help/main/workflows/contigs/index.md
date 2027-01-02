@@ -61,6 +61,8 @@ If you have not yet run anvi'o programs <span class="artifact-p">[anvi-setup-ncb
 
 Some annotation rules are turned off by default. You can turn them on by setting `run` to `true` in your <span class="artifact-n">[workflow-config](/help/main/artifacts/workflow-config)</span>. Other rules may only be effective if you already have set up their databases prior.
 
+In the default <span class="artifact-n">[workflow-config](/help/main/artifacts/workflow-config)</span>, the rule `anvi_run_hmms` also looks for tRNA genes. To choose the cutoff score or the model of this search, turn on the rule `anvi_run_trna_scan`, which runs <span class="artifact-p">[anvi-scan-trnas](/help/main/programs/anvi-scan-trnas)</span>. `anvi_run_hmms` then leaves the tRNA genes to this rule.
+
 To start things going with this workflow, first ask anvi'o to give you a default <span class="artifact-n">[workflow-config](/help/main/artifacts/workflow-config)</span> file for the contigs workflow:
 
 ```bash
